@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "./App.css";
 import Values from "values.js"; // Make sure you install this package
-import {ToastContainer,toast} from "react-toastify"
+import { ToastContainer, toast } from "react-toastify";
 
 function App() {
   const [color, setColor] = useState("#2b2e7d");
@@ -16,21 +16,23 @@ function App() {
       alert("Invalid Color Code");
     }
   };
-  
-  
-    const copyToClipboard = (hex) => {
-    navigator.clipboard.writeText(hex);
-    toast.error("Color copied to clipboard!");
-  };
- 
 
+  const copyToClipboard = (hex) => {
+    navigator.clipboard.writeText(hex);
+    toast.success("Color copied to clipboard!");
+  };
 
   return (
     <div className="app">
       <section className="container">
         <h1>Color Generator</h1>
         <form onSubmit={handleSubmit}>
-          <input type="color" name="color" className="color" onChange={(e) => setColor(e.target.value)}/>
+          <input
+            type="color"
+            name="color"
+            className="color"
+            onChange={(e) => setColor(e.target.value)}
+          />
           <input
             type="text"
             value={color}
@@ -44,12 +46,15 @@ function App() {
       <section className="colors">
         {list.map((clr, index) => {
           const hex = clr.hexString();
-          console.log(clr)
+          console.log(clr);
           return (
             <div
               key={index}
               className="color-box"
-              style={{ backgroundColor: hex, color: clr.type === "tint" ? "#000" : "#fff" }}
+              style={{
+                backgroundColor: hex,
+                color: clr.type === "tint" ? "#000" : "#fff",
+              }}
               onClick={() => copyToClipboard(hex)}
             >
               <p>{clr.weight}%</p>
@@ -58,7 +63,7 @@ function App() {
           );
         })}
       </section>
-         <ToastContainer
+      <ToastContainer
         position="top-center"
         autoClose={5000}
         hideProgressBar={false}
@@ -68,9 +73,7 @@ function App() {
         draggable
         pauseOnHover
       />
-      
     </div>
-    
   );
 }
 
